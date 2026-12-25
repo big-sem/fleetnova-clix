@@ -1,0 +1,44 @@
+# Docker Swarm version of docker-compose.prod.yml (one server). Swarm does not build images, so build first.
+# Give every build a new tag: with an unchanged tag Swarm keeps the old container running.
+services:
+  app:
+    image: ${APP_IMAGE:?set APP_IMAGE, e.g. clixgps-app:20261225}
+    env_file: .env.production
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/fleetnova
+      REQUIRE_MONGODB: "true"
+      TRUST_PROXY: "1"
+    # mode: host keeps the real tracker address (the per-address connection limit depends on it)
+    ports:
+      - { target: 5027, published: 5027, protocol: tcp, mode: host }
+      - { target: 5023, published: 5023, protocol: tcp, mode: host }
+    deploy:
+      replicas: 1            # never more: tracker connections, limits and workers live in one process
+      update_config: { order: stop-first, failure_action: rollback }
+      restart_policy: { condition: any, delay: 5s }
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    deploy:
+      replicas: 1
+      update_config: { order: stop-first }
+      restart_policy: { condition: any, delay: 5s }
+  caddy:
+    image: caddy:2
+    env_file: .env.production
+    ports:
+      - { target: 80, published: 80, protocol: tcp, mode: host }
+      - { target: 443, published: 443, protocol: tcp, mode: host }
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    deploy:
+      replicas: 1
+      update_config: { order: stop-first }
+      restart_policy: { condition: any, delay: 5s }
+volumes:
+  mongo-data:
+  caddy-data:
+  caddy-config:

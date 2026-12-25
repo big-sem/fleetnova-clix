@@ -1,4 +1,4 @@
-// Centralized API Client for Hutuch GPS REST Endpoints
+// Centralized API Client for CLIX GPS REST Endpoints
 
 const BASE_URL = '/api';
 

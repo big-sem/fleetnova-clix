@@ -61,7 +61,7 @@ export default function TrackingPublic({ token }) {
           ) : (
             <Navigation size={20} color={data?.company.primaryColor || '#2563eb'} />
           )}
-          <span>{data?.company.name || 'Хөтөч GPS'}</span>
+          <span>{data?.company.name || 'CLIX GPS'}</span>
         </div>
         <LanguageSwitch />
       </div>
@@ -155,7 +155,7 @@ export default function TrackingPublic({ token }) {
           </MapContainer>
         </div>
       )}
-      <div style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{tr('Updates every 15 seconds')} · Хөтөч GPS</div>
+      <div style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{tr('Updates every 15 seconds')} · CLIX GPS</div>
     </>
   );
 }

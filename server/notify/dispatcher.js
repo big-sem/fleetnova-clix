@@ -41,13 +41,13 @@ export function buildMessages(org, notification, lang) {
     lines.push(`${t('Location')}: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`);
   }
   lines.push(`${t('Organization')}: ${org.name}`);
-  if (process.env.APP_BASE_URL) lines.push(`Hutuch GPS: ${process.env.APP_BASE_URL}`);
+  if (process.env.APP_BASE_URL) lines.push(`CLIX GPS: ${process.env.APP_BASE_URL}`);
   lines.push('', notification.type === 'sos'
-    ? t('You receive this SOS because you are an administrator or fleet manager in Hutuch GPS.')
-    : t('You receive this alert because email alerts are enabled for your account in Hutuch GPS.'));
+    ? t('You receive this SOS because you are an administrator or fleet manager in CLIX GPS.')
+    : t('You receive this alert because email alerts are enabled for your account in CLIX GPS.'));
 
   return {
-    subject: oneLine(`[Hutuch GPS] ${title}: ${notification.params?.vehicle || ''}`).slice(0, MAX_SUBJECT),
+    subject: oneLine(`[CLIX GPS] ${title}: ${notification.params?.vehicle || ''}`).slice(0, MAX_SUBJECT),
     emailText: lines.join('\n'),
     smsText: oneLine(`${message} (${when.slice(-8, -3)})`).slice(0, MAX_SMS)
   };

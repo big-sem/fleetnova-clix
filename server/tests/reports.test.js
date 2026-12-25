@@ -229,7 +229,7 @@ test('the report email: numbers, who needs attention, and the language', () => {
   };
   const org = { name: 'Тест ХХК', settings: { speedLimitKmh: 80 } };
   const en = renderReportEmail({ org, report, frequency: 'weekly', label: '2026-12-07 – 2026-12-13', lang: 'en' });
-  assert.equal(en.subject, '[Hutuch GPS] Weekly GPS report: 2026-12-07 – 2026-12-13');
+  assert.equal(en.subject, '[CLIX GPS] Weekly GPS report: 2026-12-07 – 2026-12-13');
   for (const line of ['Distance: 412.5 km, trips: 9', 'Vehicles with data: 2 of 3', 'Driving time: 8 h 5 min', 'Idling: 1 h 35 min (16.4% of the engine-on time), about 3.2 litres of fuel (9,600 ₮)',
     'Over the speed limit of 80 km/h: 23 min', 'Harsh braking: 4, harsh acceleration: 2', 'Fleet driving score: 78 (B)']) {
     assert.ok(en.text.includes(line), `missing: ${line}\n${en.text}`);
@@ -241,7 +241,7 @@ test('the report email: numbers, who needs attention, and the language', () => {
   assert.ok(en.text.includes('No GPS data in this period: 3305 УБГ'));
 
   const mn = renderReportEmail({ org, report, frequency: 'daily', label: '2026-12-13', lang: 'mn' });
-  assert.equal(mn.subject, '[Hutuch GPS] Өдрийн GPS тайлан: 2026-12-13');
+  assert.equal(mn.subject, '[CLIX GPS] Өдрийн GPS тайлан: 2026-12-13');
   assert.ok(mn.text.includes('Зам: 412.5 км, рейс: 9'));
   assert.ok(mn.text.includes('Жолоодсон хугацаа: 8 ц 5 мин'));
   assert.ok(!/[{}]/.test(mn.text), 'every placeholder is filled');

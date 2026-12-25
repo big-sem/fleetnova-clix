@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { publicApi } from '../services/api.js';
 import { describeApiError } from '../utils/apiError.js';
 import CheckEmailPanel from '../components/CheckEmailPanel.jsx';
-import HutuchLogo from '../components/HutuchLogo.jsx';
+import ClixLogo from '../components/ClixLogo.jsx';
 import { getOrgSlugFromLocation } from '../utils/orgSlug.js';
 import { useT } from '../i18n/LanguageContext.jsx';
 
@@ -105,7 +105,7 @@ export default function Login({ onSwitchToRegister, onSwitchToForgot }) {
             backgroundColor: 'rgba(15, 21, 35, 0.6)'
           }}
         >
-          <HutuchLogo width={orgBrand ? 200 : 320} style={{ margin: '0 auto 1.25rem auto' }} />
+          <ClixLogo width={orgBrand ? 200 : 320} style={{ margin: '0 auto 1.25rem auto' }} />
           {orgBrand && (
             <div
               style={{
@@ -227,7 +227,7 @@ export default function Login({ onSwitchToRegister, onSwitchToForgot }) {
               disabled={loading}
               style={{ width: '100%', padding: '0.75rem', fontSize: '0.95rem' }}
             >
-              {loading ? tr("Authenticating...") : tr("Sign In to Hutuch GPS")} <ArrowRight size={16} />
+              {loading ? tr("Authenticating...") : tr("Sign In to CLIX GPS")} <ArrowRight size={16} />
             </button>
           </form>
 

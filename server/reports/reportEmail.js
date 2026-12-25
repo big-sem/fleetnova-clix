@@ -65,8 +65,8 @@ export function renderReportEmail({ org, report, frequency, label, lang }) {
   const silent = report.rows.filter((r) => r.pointCount === 0).map((r) => r.registrationNumber);
   if (silent.length > 0) lines.push('', `${t('No GPS data in this period')}: ${silent.slice(0, 15).join(', ')}${silent.length > 15 ? ' …' : ''}`);
 
-  if (process.env.APP_BASE_URL) lines.push('', `Hutuch GPS: ${process.env.APP_BASE_URL}`);
-  lines.push('', t('You receive this report because the scheduled GPS report is turned on for your organization in Hutuch GPS.'));
+  if (process.env.APP_BASE_URL) lines.push('', `CLIX GPS: ${process.env.APP_BASE_URL}`);
+  lines.push('', t('You receive this report because the scheduled GPS report is turned on for your organization in CLIX GPS.'));
 
-  return { subject: `[Hutuch GPS] ${title}: ${label}`.replace(/[\r\n]+/g, ' ').slice(0, 150), text: lines.join('\n') };
+  return { subject: `[CLIX GPS] ${title}: ${label}`.replace(/[\r\n]+/g, ' ').slice(0, 150), text: lines.join('\n') };
 }

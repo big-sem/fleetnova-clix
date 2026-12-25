@@ -1,6 +1,6 @@
 {
-  "name": "Хөтөч GPS",
-  "short_name": "Хөтөч GPS",
+  "name": "CLIX GPS",
+  "short_name": "CLIX GPS",
   "description": "Тээврийн хэрэгслийн GPS хяналт, рейс, түлш, мэдэгдэл",
   "id": "/",
   "start_url": "/",

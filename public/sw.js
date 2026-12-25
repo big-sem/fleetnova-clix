@@ -1,6 +1,6 @@
-/* Хөтөч GPS service worker: app shell only. API calls and anything non-GET are never cached,
+/* CLIX GPS service worker: app shell only. API calls and anything non-GET are never cached,
    so live positions, tokens and personal data are never stored by the worker. */
-const VERSION = 'hutuch-v1';
+const VERSION = 'clix-v1';
 const SHELL = ['/', '/icons/icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

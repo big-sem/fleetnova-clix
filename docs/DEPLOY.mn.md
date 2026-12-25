@@ -1,4 +1,4 @@
-# Хөтөч GPS-ийг серверт байрлуулах: алхам алхмаар заавар
+# CLIX GPS-ийг серверт байрлуулах: алхам алхмаар заавар
 
 Энэ заавар **сервер огт үзээгүй хүнд** зориулагдсан. Дээрээс нь дарааллаар нь хийвэл 1–2 цагт систем интернэтэд гарна. Тайлбар, тохиргооны дэлгэрэнгүйг `docs/GUIDE.mn.md`-ийн 4, 8, 9-р бүлгээс харна.
 
@@ -9,7 +9,7 @@
 | Зүйл | Тайлбар |
 |---|---|
 | Сервер (VPS) | Ubuntu 24.04 (эсвэл 22.04), **2 vCPU, 4 GB RAM, 40 GB диск**-ээс эхэлнэ. Hetzner, Vultr, Hostinger VPS гэх мэт аль ч нийлүүлэгч болно. **Заавал "VPS/Cloud" төрөл, вэб хостинг биш**: трекерүүд 5027, 5023 порт руу шууд холбогдох тул порт нээх эрх хэрэгтэй. |
-| Домэйн нэр | жишээ нь `clixgps.mn` эсвэл `fleet.clixgps.mn` |
+| Домэйн нэр | жишээ нь `clixgps.mn` эсвэл `gps.clix.mn` |
 | Имэйл хаяг | SMTP (Gmail, Brevo, Mailgun...) бүртгэл баталгаажуулах, нууц үг сэргээхэд |
 | Өөрийн компьютер | Windows бол **PowerShell**, Mac/Linux бол **Terminal** |
 
@@ -49,7 +49,7 @@ ssh root@203.0.113.10
 Тархахад хэдэн минутаас хэдэн цаг болно. Шалгах:
 
 ```bash
-ping fleet.clixgps.mn
+ping gps.clix.mn
 ```
 
 Серверийн IP харагдаж байвал бэлэн. **Үүнгүйгээр HTTPS гэрчилгээ авч чадахгүй** тул 6-р алхмаас өмнө заавал хүлээнэ.
@@ -104,8 +104,8 @@ nano .env.production
 Заавал бөглөх 5 мөр:
 
 ```
-DOMAIN=fleet.clixgps.mn
-APP_BASE_URL=https://fleet.clixgps.mn
+DOMAIN=gps.clix.mn
+APP_BASE_URL=https://gps.clix.mn
 JWT_SECRET=<доорх тушаалын гаралтыг буулгана>
 ADMIN_EMAIL=<таны имэйл>
 ADMIN_PASSWORD=<8-аас дээш тэмдэгттэй хүчтэй нууц үг>
@@ -145,12 +145,12 @@ docker compose -f docker-compose.prod.yml ps
 
 ```bash
 docker compose -f docker-compose.prod.yml logs --tail=50 app
-curl https://fleet.clixgps.mn/api/health
+curl https://gps.clix.mn/api/health
 ```
 
-- Логт `Хөтөч GPS SERVER RUNNING` болон `MongoDB Connected Successfully` харагдана.
+- Логт `CLIX GPS SERVER RUNNING` болон `MongoDB Connected Successfully` харагдана.
 - `curl` нь `"status":"operational"` бүхий JSON буцаана.
-- Хөтчөөс `https://fleet.clixgps.mn` нээгдэж, 🔒 тэмдэгтэй байна.
+- Хөтчөөс `https://gps.clix.mn` нээгдэж, 🔒 тэмдэгтэй байна.
 
 Алхам 6-д бичсэн `ADMIN_EMAIL` / `ADMIN_PASSWORD`-оор нэвтэрнэ. Энэ нь **платформын эзэн (super admin)**. Хоосон систем харагдана (production-д демо өгөгдөл байхгүй). Нэвтэрсэн даруйдаа **Миний профайл**-аас нууц үгээ солино.
 
